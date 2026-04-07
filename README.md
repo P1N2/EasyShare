@@ -1,49 +1,64 @@
-🚀 EasyShare
-EasyShare est le moyen le plus rapide et le plus sûr de transférer vos fichiers entre votre téléphone et votre ordinateur. Pas besoin de câble USB, pas besoin d'Internet, et surtout pas besoin de passer par le Cloud.
+# EasyShare
 
-"Vos fichiers passent directement de votre main à votre écran, sans intermédiaire."
+> *"Vos fichiers passent directement de votre main à votre écran, sans intermédiaire."*
 
-✨ Pourquoi utiliser EasyShare ?
-⚡ Vitesse Instantanée : Utilise votre connexion Wi-Fi locale pour un transfert ultra-rapide.
+Le moyen le plus rapide et le plus sûr de transférer vos fichiers entre votre téléphone et votre ordinateur — sans câble USB, sans Internet, sans Cloud.
 
-🔒 Privé & Sécurisé : Vos données ne sortent jamais de votre maison. Elles ne touchent aucun serveur externe.
+---
 
-🔌 Zéro Installation : Rien à installer sur votre ordinateur. Tout se passe dans votre navigateur web habituel.
+## Pourquoi EasyShare ?
 
-👥 Partage entre amis : Autorisez vos proches à se connecter à votre espace de partage en un clic.
+| | |
+|---|---|
+| ⚡ **Vitesse instantanée** | Transfert ultra-rapide via votre Wi-Fi local |
+| 🔒 **Privé & sécurisé** | Vos données ne quittent jamais votre réseau domestique |
+| 🔌 **Zéro installation** | Rien à installer sur le PC — tout se passe dans le navigateur |
+| 👥 **Partage entre proches** | Invitez vos amis en un clic |
 
-🛡️ Une sécurité simple et efficace
-Pour protéger votre vie privée, EasyShare utilise plusieurs barrières :
+---
 
-Code d'accès unique : Seules les personnes ayant votre code PIN peuvent voir l'interface.
+## Sécurité
 
-Approbation manuelle : Même avec le code, vous devez accepter chaque nouvel appareil sur votre écran de téléphone.
+EasyShare protège votre vie privée avec plusieurs niveaux de protection :
 
-Zone de partage limitée : L'application n'accède qu'aux fichiers que vous choisissez de partager.
+- **Code d'accès unique** — seules les personnes ayant votre code PIN peuvent voir l'interface
+- **Approbation manuelle** — même avec le bon code, chaque nouvel appareil doit être accepté depuis votre téléphone
+- **Zone de partage limitée** — l'application n'accède qu'aux fichiers que vous choisissez explicitement de partager
 
-📡 Comment ça marche ?
-Lancez l'app sur votre mobile et appuyez sur "Démarrer".
+---
 
-Connectez votre PC en scannant le code QR ou en tapant l'adresse affichée.
+## Comment ça marche ?
 
-Validez la connexion sur votre téléphone.
+```
+1. Lancez EasyShare sur votre mobile et appuyez sur "Démarrer"
+2. Connectez votre PC en scannant le QR code ou en tapant l'adresse affichée
+3. Validez la connexion directement sur votre téléphone
+4. Glissez vos fichiers depuis le PC ou sélectionnez-les depuis le mobile
+```
 
-Envoyez & Recevez : Glissez vos fichiers sur l'écran du PC ou choisissez-les sur le mobile.
+---
 
-🚀 Installation rapide
-Si vous êtes développeur et que vous voulez tester le projet :
+## Installation
 
-Bash
+```bash
 git clone https://github.com/P1N2/EasyShare.git
 cd EasyShare
 flutter pub get
 flutter run
-🚧 Prochaines étapes
-Amélioration de l'interface visuelle.
+```
 
-Support pour l'envoi de dossiers entiers.
+> Requiert Flutter SDK 3.x et un appareil Android avec le débogage USB activé pour le premier lancement.
 
-Historique des transferts sécurisé.
+---
 
-👤 Auteur
-Penouel Aoga
+## Roadmap
+
+- [ ] Amélioration de l'interface visuelle
+- [ ] Support de l'envoi de dossiers entiers
+- [ ] Historique des transferts sécurisé
+
+---
+
+## Auteur
+
+Développé par **Penouel Aoga**
