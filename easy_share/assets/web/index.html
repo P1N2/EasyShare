@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EasyShare</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080C18;
+      --s1: #0E1525;
+      --s2: #151E30;
+      --s3: #1C2740;
+      --border: #1E2D47;
+      --border2: #263452;
+      --blue: #3D7EFF;
+      --blue-dim: rgba(61,126,255,.15);
+      --cyan: #22D4F5;
+      --cyan-dim: rgba(34,212,245,.12);
+      --emerald: #10E8A0;
+      --emerald-dim: rgba(16,232,160,.12);
+      --emerald-border: rgba(16,232,160,.3);
+      --rose: #FF4D6A;
+      --rose-dim: rgba(255,77,106,.12);
+      --txt: #EDF2FF;
+      --txt2: #7A8EAD;
+      --txt3: #3D506A;
+      --r: 18px;
+      --rm: 12px;
+      --rs: 8px;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 64px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,12,24,.9);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo { display: flex; align-items: center; gap: 12px; }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.18) 0%, transparent 60%);
+    }
+
+    .logo-mark svg { width: 22px; height: 22px; }
+
+    .logo-name { font-size: 17px; font-weight: 700; letter-spacing: -.4px; color: var(--txt); }
+    .logo-name span { color: var(--cyan); }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      letter-spacing: .3px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .35; }
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      gap: 20px;
+    }
+
+    /* ── DROP ZONE ── */
+    .dropzone {
+      width: 100%;
+      max-width: 660px;
+      min-height: 300px;
+      border: 1.5px dashed var(--border2);
+      border-radius: var(--r);
+      background: var(--s1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dropzone:hover, .dropzone.over {
+      border-color: var(--cyan);
+      background: var(--s2);
+    }
+
+    .dropzone.over {
+      border-style: solid;
+      transform: scale(1.005);
+    }
+
+    .dz-icon-wrap {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: var(--s2);
+      border: 1px solid var(--border2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .22s ease;
+    }
+
+    .dropzone:hover .dz-icon-wrap,
+    .dropzone.over .dz-icon-wrap {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+    }
+
+    .dz-icon-wrap .material-icons-round { font-size: 34px; color: var(--txt2); transition: color .2s; }
+    .dropzone:hover .dz-icon-wrap .material-icons-round,
+    .dropzone.over .dz-icon-wrap .material-icons-round { color: var(--cyan); }
+
+    .dz-title { font-size: 19px; font-weight: 700; letter-spacing: -.3px; }
+    .dropzone.over .dz-title { color: var(--cyan); }
+    .dz-sub { font-size: 13px; color: var(--txt2); }
+
+    .pick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--blue);
+      border: none;
+      border-radius: var(--rm);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+      letter-spacing: .1px;
+    }
+
+    .pick-btn .material-icons-round { font-size: 17px; }
+    .pick-btn:hover { background: #5490FF; transform: translateY(-1px); }
+
+    #fi { display: none; }
+
+    /* ── PROGRESS ── */
+    #prog {
+      width: 100%;
+      max-width: 660px;
+      flex-direction: column;
+      gap: 8px;
+      display: none;
+    }
+
+    .fi-card {
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--rm);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      animation: slideup .28s cubic-bezier(.4,0,.2,1);
+    }
+
+    @keyframes slideup {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fi-icon-bg {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--s3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fi-icon-bg .material-icons-round { font-size: 22px; color: var(--txt2); }
+    .fi-meta { flex: 1; min-width: 0; }
+    .fi-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fi-size { font-size: 11px; color: var(--txt2); margin-top: 2px; }
+    .fi-bar-wrap { height: 3px; background: var(--border2); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+    .fi-bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: 3px; width: 0%; transition: width .18s ease; }
+
+    .si {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .si.uploading { border: 2px solid var(--cyan); border-top-color: transparent; animation: spin .65s linear infinite; }
+    .si.done { background: var(--emerald-dim); border: 1px solid var(--emerald-border); }
+    .si.done .material-icons-round { font-size: 16px; color: var(--emerald); }
+    .si.error { background: var(--rose-dim); border: 1px solid rgba(255,77,106,.3); }
+    .si.error .material-icons-round { font-size: 16px; color: var(--rose); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SUCCESS ── */
+    #ok-banner {
+      width: 100%;
+      max-width: 660px;
+      padding: 16px 20px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--rm);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      animation: slideup .28s ease;
+    }
+
+    #ok-banner .material-icons-round { font-size: 22px; color: var(--emerald); }
+    #ok-banner p { font-size: 13px; font-weight: 600; color: var(--emerald); }
+    #ok-banner span { font-weight: 400; color: var(--txt2); margin-left: 4px; }
+
+    /* ── PHONE SECTION ── */
+    .phone-card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--s1);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+    }
+
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .section-header .material-icons-round { font-size: 19px; color: var(--txt2); }
+    .section-header h3 { font-size: 14px; font-weight: 700; }
+    .section-hint { font-size: 12px; color: var(--txt3); margin-bottom: 14px; padding-left: 29px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .count-label { font-size: 12px; color: var(--txt2); }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--rs);
+      border: 1px solid var(--border2);
+      background: transparent;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s;
+    }
+
+    .refresh-btn .material-icons-round { font-size: 15px; }
+    .refresh-btn:hover { border-color: var(--cyan); background: var(--cyan-dim); }
+
+    #pf-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .pf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--s2);
+      border: 1px solid var(--border);
+      border-radius: var(--rm);
+    }
+
+    .pf-row .material-icons-round { font-size: 20px; color: var(--txt3); flex-shrink: 0; }
+    .pf-meta { flex: 1; min-width: 0; }
+    .pf-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pf-size { font-size: 11px; color: var(--txt2); margin-top: 2px; }
+
+    .dl-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--rs);
+      border: none;
+      background: var(--emerald);
+      color: #052B1A;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: filter .15s;
+    }
+
+    .dl-btn .material-icons-round { font-size: 15px; }
+    .dl-btn:hover { filter: brightness(1.1); }
+
+    .pf-empty, .pf-err { font-size: 13px; color: var(--txt2); padding: 12px 4px; }
+    .pf-err { color: var(--rose); }
+
+    /* ── TIP ── */
+    .tip { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--txt3); }
+    .tip .material-icons-round { font-size: 15px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 18px 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--txt3);
+    }
+
+    footer .material-icons-round { font-size: 14px; }
+
+    @media (max-width: 600px) {
+      header { padding: 0 16px; }
+      main { padding: 24px 12px; }
+      .dropzone { min-height: 240px; }
+      .dz-title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 6L12 2L23 6V10C23 15.5 18.5 20.7 12 22C5.5 20.7 1 15.5 1 10V6Z"
+                fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M8 12L11 15L16 9"
+                fill="none" stroke="white" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-name">Easy<span>Share</span></div>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      Connected
+    </div>
+  </header>
+
+  <main>
+
+    <div class="dropzone" id="dz">
+      <div class="dz-icon-wrap">
+        <span class="material-icons-round">upload_file</span>
+      </div>
+      <p class="dz-title">Drop your files here</p>
+      <p class="dz-sub">Any format, any size — or click to browse</p>
+      <button class="pick-btn" id="pick-btn">
+        <span class="material-icons-round">add</span>
+        Choose files
+      </button>
+      <input type="file" id="fi" multiple />
+    </div>
+
+    <div id="prog"></div>
+
+    <div id="ok-banner">
+      <span class="material-icons-round">check_circle</span>
+      <p>Transfer complete <span>— files saved to your phone</span></p>
+    </div>
+
+    <div class="phone-card">
+      <div class="section-header">
+        <span class="material-icons-round">phone_android</span>
+        <h3>Files on this phone</h3>
+      </div>
+      <p class="section-hint">Download to your computer on the same Wi‑Fi network.</p>
+      <div class="toolbar">
+        <span class="count-label" id="pf-count"></span>
+        <button class="refresh-btn" id="refresh-btn">
+          <span class="material-icons-round">refresh</span>
+          Refresh
+        </button>
+      </div>
+      <ul id="pf-list"></ul>
+    </div>
+
+    <p class="tip">
+      <span class="material-icons-round">lightbulb</span>
+      Drop multiple files at once — transfers run in parallel
+    </p>
+
+  </main>
+
+  <footer>
+    <span class="material-icons-round">wifi</span>
+    EasyShare &nbsp;·&nbsp; Local network only · No internet required
+  </footer>
+
+  <script>
+    const dz = document.getElementById('dz');
+    const fi = document.getElementById('fi');
+    const prog = document.getElementById('prog');
+    const okBanner = document.getElementById('ok-banner');
+    const pfList = document.getElementById('pf-list');
+    const pfCount = document.getElementById('pf-count');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const pickBtn = document.getElementById('pick-btn');
+
+    ['dragenter', 'dragover'].forEach(e =>
+      dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.add('over'); })
+    );
+    ['dragleave', 'drop'].forEach(e =>
+      dz.addEventListener(e, ev => { ev.preventDefault(); dz.classList.remove('over'); })
+    );
+    dz.addEventListener('drop', e => go(e.dataTransfer.files));
+    dz.addEventListener('click', e => {
+      if (e.target !== pickBtn && !pickBtn.contains(e.target)) fi.click();
+    });
+    pickBtn.addEventListener('click', e => { e.stopPropagation(); fi.click(); });
+    fi.addEventListener('change', () => go(fi.files));
+
+    function ext(n) { return (n.split('.').pop() || '').toLowerCase(); }
+
+    function fileIcon(n) {
+      const e = ext(n);
+      if (['jpg','jpeg','png','gif','webp','heic','bmp','svg'].includes(e)) return 'image';
+      if (['mp4','mov','avi','mkv','webm'].includes(e)) return 'movie';
+      if (['mp3','wav','aac','flac','m4a','ogg'].includes(e)) return 'audio_file';
+      if (e === 'pdf') return 'picture_as_pdf';
+      if (['doc','docx'].includes(e)) return 'description';
+      if (['xls','xlsx'].includes(e)) return 'table_chart';
+      if (['ppt','pptx'].includes(e)) return 'slideshow';
+      if (['zip','rar','7z','tar','gz'].includes(e)) return 'folder_zip';
+      return 'insert_drive_file';
+    }
+
+    function fmtSize(b) {
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB';
+      return (b / 1073741824).toFixed(2) + ' GB';
+    }
+
+    function esc(s) {
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    async function go(files) {
+      if (!files || !files.length) return;
+      prog.style.display = 'flex';
+      okBanner.style.display = 'none';
+      const res = await Promise.all(Array.from(files).map(upload));
+      if (res.every(r => r === 'ok')) {
+        okBanner.style.display = 'flex';
+        setTimeout(() => okBanner.style.display = 'none', 5000);
+      }
+      fi.value = '';
+    }
+
+    function upload(file) {
+      return new Promise(resolve => {
+        const id = 'f' + Math.random().toString(36).slice(2);
+        const card = document.createElement('div');
+        card.className = 'fi-card';
+        card.innerHTML = `
+          <div class="fi-icon-bg">
+            <span class="material-icons-round">${fileIcon(file.name)}</span>
+          </div>
+          <div class="fi-meta">
+            <div class="fi-name">${esc(file.name)}</div>
+            <div class="fi-size">${fmtSize(file.size)}</div>
+            <div class="fi-bar-wrap"><div class="fi-bar" id="b-${id}"></div></div>
+          </div>
+          <div class="si uploading" id="s-${id}"></div>`;
+        prog.appendChild(card);
+
+        const bar = card.querySelector(`#b-${id}`);
+        const si = card.querySelector(`#s-${id}`);
+        const xhr = new XMLHttpRequest();
+        const fd = new FormData();
+        fd.append('file', file);
+
+        xhr.upload.addEventListener('progress', e => {
+          if (e.lengthComputable) bar.style.width = Math.round(e.loaded / e.total * 100) + '%';
+        });
+
+        xhr.addEventListener('load', () => {
+          bar.style.width = '100%';
+          si.className = 'si done';
+          si.innerHTML = '<span class="material-icons-round">check</span>';
+          resolve('ok');
+        });
+
+        xhr.addEventListener('error', () => {
+          si.className = 'si error';
+          si.innerHTML = '<span class="material-icons-round">close</span>';
+          resolve('err');
+        });
+
+        xhr.open('POST', '/upload');
+        xhr.send(fd);
+      });
+    }
+
+    async function loadPhoneFiles() {
+      pfList.innerHTML = '<li class="pf-empty">Loading…</li>';
+      pfCount.textContent = '';
+      try {
+        const r = await fetch('/api/files', { cache: 'no-store' });
+        const data = await r.json();
+        const files = Array.isArray(data.files) ? data.files : [];
+        pfList.innerHTML = '';
+        pfCount.textContent = files.length
+          ? files.length + ' file' + (files.length === 1 ? '' : 's')
+          : 'No files yet';
+        if (!files.length) {
+          pfList.innerHTML = '<li class="pf-empty">No files yet. Upload above or add via the app.</li>';
+          return;
+        }
+        for (const f of files) {
+          const name = f.name || '';
+          const size = typeof f.size === 'number' ? f.size : 0;
+          const li = document.createElement('li');
+          li.className = 'pf-row';
+          li.innerHTML = `
+            <span class="material-icons-round">${fileIcon(name)}</span>
+            <div class="pf-meta">
+              <div class="pf-name" title="${esc(name)}">${esc(name)}</div>
+              <div class="pf-size">${fmtSize(size)}</div>
+            </div>
+            <a class="dl-btn" href="/download?name=${encodeURIComponent(name)}" download>
+              <span class="material-icons-round">download</span>Download
+            </a>`;
+          pfList.appendChild(li);
+        }
+      } catch (e) {
+        pfList.innerHTML = '<li class="pf-err">Could not load files. Try refreshing.</li>';
+      }
+    }
+
+    refreshBtn.addEventListener('click', loadPhoneFiles);
+    loadPhoneFiles();
+  </script>
+
+</body>
+</html>
